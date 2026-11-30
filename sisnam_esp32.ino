@@ -1,6 +1,6 @@
 // ============================================================================
-// SISNAM - Sistem Monitoring & Kontrol Kamar Mandi Pintar
-// Sensor Kehadiran Radar mmWave HLK-LD2410C + Relay Lampu 
+// SISNAM 2.0 - Sistem Monitoring & Kontrol Kamar Mandi Pintar (ESP32)
+// Sensor Kehadiran Radar mmWave HLK-LD2410C (GPIO 27) + Relay Lampu (GPIO 26)
 // Kelompok 8 - Mendukung Endpoint /status & /control?mode=AUTO|ON|OFF
 // ============================================================================
 
@@ -12,11 +12,10 @@ const char* ssid = "vanity";
 const char* pass = "gatauluoa";
 
 // --- KONFIGURASI PIN ---
-const int sensorPin = 22; // Pin OUT dari HLK-LD2410C ke GPIO 22
-const int relayPin  = 23; // Pin IN Relay Lampu (Silakan ubah sesuai rangkaian Anda)
+const int sensorPin = 27; // Pin OUT dari HLK-LD2410C ke GPIO 27
+const int relayPin  = 26; // Pin IN Modul Relay ke GPIO 26
 
-// Konfigurasi Tipe Relay (Kebanyakan modul relay di pasaran aktif saat diberi logika LOW)
-// Ubah menjadi HIGH jika relay Anda aktif saat diberi logika HIGH
+// Konfigurasi Tipe Relay Active LOW
 const int RELAY_ON  = LOW;
 const int RELAY_OFF = HIGH;
 
@@ -28,7 +27,7 @@ bool lampuMenyala = false;
 
 WebServer server(80);
 
-// Fungsi untuk menyinkronkan kondisi Relay berdasarkan Mode & Sensor
+// Fungsi untuk menyinkronkan kondisi Relay/LED berdasarkan Mode & Sensor
 void updateRelayState() {
   if (systemMode == 0) {
     // Mode Otomatis: Mengikuti pembacaan sensor radar HLK-LD2410C
@@ -89,7 +88,7 @@ void setup() {
 
   // Pin sensor menggunakan INPUT_PULLDOWN agar tidak floating
   pinMode(sensorPin, INPUT_PULLDOWN);
-  
+
   // Set pin relay sebagai OUTPUT dan matikan di awal
   pinMode(relayPin, OUTPUT);
   digitalWrite(relayPin, RELAY_OFF);
@@ -103,7 +102,7 @@ void setup() {
   }
 
   Serial.println("\nBerhasil terhubung ke WiFi!");
-  Serial.print("IP Address ESP32 (Masukkan ke Aplikasi Web): ");
+  Serial.print("IP Address ESP32 (Masukkan ke Aplikasi Python): ");
   Serial.println(WiFi.localIP());
 
   // Daftarkan rute Web Server
@@ -130,7 +129,7 @@ void loop() {
     }
   }
 
-  // Terapkan logika ke relay
+  // Terapkan logika ke relay/LED
   updateRelayState();
   delay(20);
 }
