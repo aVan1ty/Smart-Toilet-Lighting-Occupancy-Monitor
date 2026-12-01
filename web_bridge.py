@@ -13,7 +13,7 @@ HTML_FILE = "sisnam.html"
 ROOMS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rooms.json")
 
 lock = threading.Lock()
-rooms = []  # State sentral: [{id, name, ip, source, presence, lamp, mode, rssi, online, stateSince, detections}]
+rooms = []  # State sentral: [{id, name, ip , source, presence, lamp, mode, rssi, online, stateSince, detections}]
 
 
 def load_rooms():

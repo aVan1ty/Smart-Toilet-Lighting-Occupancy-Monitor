@@ -7,9 +7,22 @@
     "presence": true,
     "lamp": false,
     "mode": "OFF",
-    "rssi": -56,
+    "rssi": -58,
+    "online": true,
+    "stateSince": 1796135653052.254,
+    "detections": 11
+  },
+  {
+    "id": "room-1796135500576",
+    "name": "kamar tidur 2",
+    "ip": "192.168.10.10",
+    "source": "LIVE",
+    "presence": false,
+    "lamp": false,
+    "mode": "AUTO",
+    "rssi": null,
     "online": false,
-    "stateSince": 1796131652864.9885,
-    "detections": 4
+    "stateSince": 1796135500576.8572,
+    "detections": 0
   }
 ]
