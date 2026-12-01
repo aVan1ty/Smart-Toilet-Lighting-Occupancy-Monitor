@@ -1,135 +1,107 @@
 # Smart Toilet Lighting & Occupancy Monitor
 
-> Proyek Mata Kuliah **Sistem Tertanam (SISNAM)** — Kelompok 8
-
-[![Course](https://img.shields.io/badge/Mata%20Kuliah-Sistem%20Tertanam%20(SISNAM)-6A1B9A)](#-kontributor)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Hardware-ESP32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20External%20Libs-00C853)](#-panduan-menjalankan)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Platform: ESP32](https://img.shields.io/badge/Hardware-ESP32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Zero External Dependencies](https://img.shields.io/badge/Dependencies-Standard%20Library-00C853)](#running-locally)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Smart Toilet Lighting & Occupancy Monitor** adalah proyek kuliah mata kuliah **Sistem Tertanam (SISNAM)** berbasis **ESP32**, sensor radar presensi **HLK-LD2410C (mmWave)**, dan modul **Relay**. Sistem ini dilengkapi server jembatan Python lokal serta antarmuka web modern untuk memantau keterisian bilik/ruang toilet secara real-time dan mengontrol lampu secara otomatis maupun manual.
+An embedded systems project (Sistem Tertanam, Group 8) built around an ESP32 microcontroller, an HLK-LD2410C mmWave presence radar sensor, and a 1-channel relay module. A local Python HTTP bridge polls each ESP32 node and serves a browser dashboard for monitoring stall occupancy and switching lights automatically or manually.
 
----
+## Features
 
-## ✨ Fitur Utama
+- Tracks multiple ESP32 units in a single dashboard, reporting room occupancy, lamp state, active mode, state duration, detection count, Wi-Fi RSSI, and online status.
+- Supports three lamp control modes per room: `AUTO` (driven by the mmWave radar), `ON` (forced on), and `OFF` (forced off).
+- Includes a `SIM` simulation mode backed by `rooms.example.json` so the full dashboard and API can be tested without physical ESP32 hardware.
+- Logs occupancy changes and mode transitions with timestamps in a live activity feed.
+- Includes 8 preset UI themes (such as Manga/Comic, Cyberpunk Neon, Retro 8-Bit Arcade, Matrix Terminal, Nordic Frost, and Dracula) along with a custom theme editor and JSON export/import.
+- Provides hardware pinout details and a ready-to-copy ESP32 sketch inside the dashboard's technical reference tab.
 
-- **Monitoring Keterisian Multi-Ruang Real-Time** — Pantau banyak unit ESP32 sekaligus dalam satu dashboard (status kamar mandi terisi/kosong, kondisi lampu nyala/mati, durasi status, jumlah deteksi, dan status koneksi).
-- **3 Mode Kontrol Lampu** — Pilih **Otomatis** (lampu menyala saat ada orang berdasarkan sensor radar), **Nyalakan** (manual ON), atau **Matikan** (manual OFF) langsung dari dashboard.
-- **Mode Simulasi Uji Coba** — Uji seluruh alur deteksi keterisian dan otomatisasi lampu langsung dari browser tanpa perlu perangkat keras ESP32 terpasang.
-- **Riwayat Aktivitas Langsung** — Mencatat perubahan kehadiran pengguna toilet dan pergantian mode lampu beserta waktu kejadian.
-- **Studio Tema & Kustomisasi Tampilan** — Tersedia **8 tema bawaan** (*Manga/Komik*, *Cyberpunk Neon*, *Modern Slate*, *Clean Studio*, *Retro 8-Bit Arcade*, *Matrix Hacker Terminal*, *Nordic Frost*, dan *Dracula*) serta pembuat tema kustom (*color picker*, tipografi, sudut, bayangan, pola latar, gaya indikator, *live preview*, dan Ekspor/Impor JSON).
-- **Tab Teknis & Kode Terintegrasi** — Dokumentasi pinout wiring dan kode firmware `.ino` siap salin tersedia langsung di tab teknis antarmuka web.
-
----
-
-## 🏗️ Arsitektur Sistem
+## Architecture
 
 ```mermaid
 flowchart LR
-    ESP["ESP32 + Radar HLK-LD2410C + Relay<br/>(HTTP /status & /control)"]
-    PY["web_bridge.py<br/>(Local Server & Poller :8080)"]
-    JSON[("rooms.json<br/>(State Ruangan)")]
-    UI["sisnam.html<br/>(Web Dashboard & Theme Studio)"]
+    ESP["ESP32 + HLK-LD2410C + Relay<br/>(GET /status & GET /control)"]
+    PY["web_bridge.py<br/>(HTTP server & 1s poller on :8080)"]
+    JSON[("rooms.json<br/>(Persisted room state)")]
+    UI["sisnam.html<br/>(Dashboard & Theme Studio)"]
 
-    ESP <-->|"Polling 1s & Perintah Mode"| PY
-    PY <-->|"Simpan / Muat State"| JSON
-    PY <-->|"HTTP GET /state & POST API"| UI
+    ESP <-->|"1s polling & mode commands"| PY
+    PY <-->|"Load / atomic save"| JSON
+    PY <-->|"GET /state & POST API"| UI
 ```
 
----
+## Hardware & Pinout
 
-## 🔌 Kebutuhan Perangkat Keras & Pinout
-
-| Komponen | Pin Modul | Pin ESP32 | Keterangan |
+| Component | Module Pin | ESP32 Pin | Notes |
 | :--- | :--- | :--- | :--- |
-| **HLK-LD2410C (mmWave Radar)** | `VCC`, `GND`, `OUT` | `5V`, `GND`, `GPIO 27` | Logika `HIGH` (3.3V) saat terdeteksi presensi manusia (`INPUT_PULLDOWN`). |
-| **Modul Relay 1-Channel** | `VCC`, `GND`, `IN` | `5V`, `GND`, `GPIO 26` | Konfigurasi *Active LOW* (`RELAY_ON = LOW`, `RELAY_OFF = HIGH`). |
+| HLK-LD2410C (mmWave radar) | `VCC`, `GND`, `OUT` | `5V`, `GND`, `GPIO 27` | `HIGH` (3.3V) on human presence (`INPUT_PULLDOWN`) |
+| 1-Channel Relay Module | `VCC`, `GND`, `IN` | `5V`, `GND`, `GPIO 26` | Active-low control (`RELAY_ON = LOW`, `RELAY_OFF = HIGH`) |
 
----
-
-## 📁 Struktur Proyek
+## Project Structure
 
 ```text
 .
-├── sisnam.html          # Antarmuka web dashboard, log aktivitas, panduan teknis & Studio Tema
-├── web_bridge.py        # Server HTTP lokal & background poller ESP32 (port 8080)
-├── sisnam_esp32.ino     # Firmware Arduino IDE untuk node ESP32
-├── rooms.example.json   # Contoh template konfigurasi ruangan (mode simulasi)
-├── .gitignore           # Daftar file lokal/sementara yang diabaikan Git
-└── LICENSE              # Lisensi MIT
+├── sisnam.html          # Single-file web dashboard, activity log, wiring guide, and theme editor
+├── web_bridge.py        # Multi-threaded HTTP server and 1s ESP32 background poller (port 8080)
+├── sisnam_esp32.ino     # Arduino sketch for ESP32 nodes (port 80)
+├── rooms.example.json   # Sample room configuration used to seed simulation mode
+├── .gitignore
+└── LICENSE
 ```
 
-> **Catatan:** File `rooms.json` dibuat otomatis oleh `web_bridge.py` saat server berjalan untuk menyimpan daftar ruangan lokal Anda dan diabaikan oleh Git agar konfigurasi pribadi tidak ikut ter-commit.
+When `web_bridge.py` starts without a `rooms.json` file, it initializes `rooms.json` from `rooms.example.json`. `rooms.json` is gitignored so local device IPs and state stay out of version control.
 
----
+## Running Locally
 
-## 🚀 Panduan Menjalankan
+### 1. Start the Python bridge
 
-### 1. Persiapan Server Lokal
-
-Pastikan **Python 3** sudah terpasang di komputer Anda. Server jembatan hanya menggunakan *Python Standard Library* sehingga **tidak memerlukan instalasi library tambahan (`pip install`)**.
+Python 3 is required. `web_bridge.py` uses only the Python standard library, so no `pip install` step is needed.
 
 ```bash
 git clone https://github.com/aVan1ty/Sisnam.git
 cd Sisnam
-```
-
-### 2. Jalankan Server & Buka Dashboard
-
-```bash
 python web_bridge.py
 ```
 
-Setelah server aktif, buka browser dan akses:
+Open `http://localhost:8080` in a browser. Two simulated demo rooms are loaded automatically on first launch.
 
-```text
-http://localhost:8080
-```
+### 2. Flash the ESP32 firmware (optional for live hardware)
 
-> Saat pertama kali dijalankan tanpa `rooms.json`, server otomatis menyalin data contoh dari `rooms.example.json` sehingga Anda bisa langsung mencoba **Mode Simulasi** di dashboard.
-
-### 3. Upload Firmware ke ESP32 (Opsional untuk Perangkat Fisik)
-
-1. Buka file `sisnam_esp32.ino` di **Arduino IDE**.
-2. Ubah konfigurasi WiFi pada bagian awal kode sesuai jaringan Anda:
+1. Open `sisnam_esp32.ino` in the Arduino IDE.
+2. Update the Wi-Fi credentials near the top of the sketch:
    ```cpp
-   const char* ssid = "NAMA_WIFI_ANDA";
-   const char* pass = "PASSWORD_WIFI_ANDA";
+   const char* ssid = "YOUR_WIFI_SSID";
+   const char* pass = "YOUR_WIFI_PASSWORD";
    ```
-3. Rangkai sensor **HLK-LD2410C** ke `GPIO 27` dan **Relay** ke `GPIO 26`.
-4. Upload kode ke board ESP32, lalu buka **Serial Monitor** (`115200 baud`) untuk melihat alamat IP ESP32.
-5. Tambahkan ruangan baru di dashboard dengan memasukkan IP tersebut dan memilih mode **Perangkat Asli (Live)**.
+3. Wire the HLK-LD2410C `OUT` pin to `GPIO 27` and the relay `IN` pin to `GPIO 26`.
+4. Upload the sketch to the ESP32 and check the Serial Monitor at `115200` baud for its assigned IP address.
+5. Add the room in the dashboard using that IP address with source set to live hardware (`LIVE`).
 
----
+## API Reference
 
-## 📡 Referensi Endpoint API
+### Bridge server (`web_bridge.py`, port `8080`)
 
-### Server Jembatan (`web_bridge.py` — Port `8080`)
-
-| Method | Endpoint | Deskripsi |
+| Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/` | Menampilkan halaman utama `sisnam.html` |
-| `GET` | `/state` | Mengambil status seluruh ruangan dalam format JSON |
-| `POST` | `/rooms/add` | Menambah ruangan baru (`{ name, ip, source }`) |
-| `POST` | `/rooms/edit` | Mengubah nama, IP, atau mode koneksi (`{ id, name?, ip?, source? }`) |
-| `POST` | `/rooms/delete` | Menghapus ruangan (`{ id }`) |
-| `POST` | `/control` | Mengubah mode lampu (`{ id, mode: "AUTO" \| "ON" \| "OFF" }`) |
-| `POST` | `/sim` | Mengubah status kehadiran pada mode simulasi (`{ id, presence }`) |
+| `GET` | `/` | Serves `sisnam.html` |
+| `GET` | `/state` | Returns all rooms and current states as JSON |
+| `POST` | `/rooms/add` | Adds a room (`{ name, ip, source }`) |
+| `POST` | `/rooms/edit` | Updates a room (`{ id, name?, ip?, source? }`) |
+| `POST` | `/rooms/delete` | Deletes a room (`{ id }`) |
+| `POST` | `/control` | Sets lamp mode (`{ id, mode: "AUTO" \| "ON" \| "OFF" }`) |
+| `POST` | `/sim` | Toggles simulated presence (`{ id, presence }`) |
 
-### Node ESP32 (`sisnam_esp32.ino` — Port `80`)
+### ESP32 node (`sisnam_esp32.ino`, port `80`)
 
-| Method | Endpoint | Deskripsi |
+| Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/status` | Mengembalikan `{ presence, lamp, mode, rssi, ip }` |
-| `GET` | `/control?mode=AUTO\|ON\|OFF` | Mengatur mode relay ESP32 secara langsung |
+| `GET` | `/status` | Returns `{ presence, lamp, mode, rssi, ip }` |
+| `GET` | `/control?mode=AUTO\|ON\|OFF` | Switches relay mode directly on the node |
 
----
+## Contributors
 
-## 👥 Kontributor
+Built by Group 8 for Embedded Systems (Sistem Tertanam) coursework.
 
-Dikembangkan oleh **Kelompok 8** untuk proyek tugas mata kuliah **Sistem Tertanam (SISNAM)**.
+## License
 
-## 📄 Lisensi
-
-Proyek ini dilisensikan di bawah [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
