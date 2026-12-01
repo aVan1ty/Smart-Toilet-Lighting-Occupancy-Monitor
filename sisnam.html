@@ -1513,13 +1513,13 @@
               <tr>
                 <td><strong>HLK-LD2410C (mmWave)</strong></td>
                 <td class="mono">VCC, GND, OUT</td>
-                <td class="mono" style="color: var(--red-accent);">5V, GND, GPIO 22</td>
+                <td class="mono" style="color: var(--red-accent);">5V, GND, GPIO 27</td>
                 <td>Logika <strong>HIGH</strong> (3.3V) saat terdeteksi presensi manusia secara mikro-motion.</td>
               </tr>
               <tr>
                 <td><strong>Modul Relay Lampu</strong></td>
                 <td class="mono">VCC, GND, IN</td>
-                <td class="mono" style="color: var(--red-accent);">5V, GND, GPIO 23</td>
+                <td class="mono" style="color: var(--red-accent);">5V, GND, GPIO 26</td>
                 <td>Active LOW default (<code class="mono">RELAY_ON = LOW</code>). Menyala saat logika 0V.</td>
               </tr>
             </tbody>
@@ -1535,18 +1535,19 @@
         </div>
         <pre><code id="inoCodeBlock" class="mono">// ============================================================================
 // SISNAM - Sistem Monitoring &amp; Kontrol Kamar Mandi Pintar (ESP32)
-// Sensor Kehadiran Radar mmWave HLK-LD2410C (GPIO 22) + Relay Lampu (GPIO 23)
+// Sensor Kehadiran Radar mmWave HLK-LD2410C (GPIO 27) + Relay Lampu (GPIO 26)
 // Kelompok 8 - Mendukung Endpoint /status &amp; /control?mode=AUTO|ON|OFF
 // ============================================================================
 
 #include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
-const char* ssid = "vanity";
-const char* pass = "gatauluoa";
+// --- KONFIGURASI WIFI (Ganti sesuai jaringan WiFi Anda) ---
+const char* ssid = "NAMA_WIFI_ANDA";
+const char* pass = "PASSWORD_WIFI_ANDA";
 
-const int sensorPin = 22; // HLK-LD2410C OUT -&gt; GPIO 22
-const int relayPin  = 23; // Relay IN -&gt; GPIO 23
+const int sensorPin = 27; // HLK-LD2410C OUT -&gt; GPIO 27
+const int relayPin  = 26; // Relay IN -&gt; GPIO 26
 
 const int RELAY_ON  = LOW;
 const int RELAY_OFF = HIGH;

@@ -1,0 +1,21 @@
+# Runtime state (generated automatically on local server)
+rooms.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Backups & temp files
+*.bak
+*.tmp
+*.log
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "room-demo-01",
+    "name": "Kamar Mandi Utama",
+    "ip": "192.168.1.101",
+    "source": "SIM",
+    "presence": true,
+    "lamp": true,
+    "mode": "AUTO",
+    "rssi": -52,
+    "online": true,
+    "stateSince": 1796135653052.0,
+    "detections": 5
+  },
+  {
+    "id": "room-demo-02",
+    "name": "Kamar Mandi Tamu",
+    "ip": "192.168.1.102",
+    "source": "SIM",
+    "presence": false,
+    "lamp": false,
+    "mode": "AUTO",
+    "rssi": -60,
+    "online": true,
+    "stateSince": 1796135653052.0,
+    "detections": 2
+  }
+]

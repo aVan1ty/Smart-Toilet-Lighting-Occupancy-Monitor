@@ -10,28 +10,46 @@ import copy
 
 PORT = 8080
 HTML_FILE = "sisnam.html"
-ROOMS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rooms.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOMS_FILE = os.path.join(BASE_DIR, "rooms.json")
+ROOMS_EXAMPLE_FILE = os.path.join(BASE_DIR, "rooms.example.json")
 
 lock = threading.Lock()
-rooms = []  # State sentral: [{id, name, ip , source, presence, lamp, mode, rssi, online, stateSince, detections}]
+rooms = []  # State sentral: [{id, name, ip, source, presence, lamp, mode, rssi, online, stateSince, detections}]
+_last_saved_payload = None
 
 
 def load_rooms():
-    global rooms
-    if os.path.exists(ROOMS_FILE):
+    global rooms, _last_saved_payload
+    target = ROOMS_FILE
+    if (not os.path.exists(ROOMS_FILE) or os.path.getsize(ROOMS_FILE) == 0) and os.path.exists(ROOMS_EXAMPLE_FILE):
+        target = ROOMS_EXAMPLE_FILE
+
+    if os.path.exists(target):
         try:
-            with open(ROOMS_FILE, "r", encoding="utf-8") as f:
+            with open(target, "r", encoding="utf-8") as f:
                 rooms = json.load(f)
                 # Reset online status saat restart server
                 for r in rooms:
                     r["online"] = False
+            if target == ROOMS_EXAMPLE_FILE:
+                save_rooms()
+            else:
+                _last_saved_payload = json.dumps(rooms, ensure_ascii=False, indent=2)
         except Exception:
             rooms = []
 
 
 def save_rooms():
-    with open(ROOMS_FILE, "w", encoding="utf-8") as f:
-        json.dump(rooms, f, ensure_ascii=False, indent=2)
+    global _last_saved_payload
+    payload = json.dumps(rooms, ensure_ascii=False, indent=2)
+    if payload == _last_saved_payload:
+        return
+    tmp_path = ROOMS_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(payload)
+    os.replace(tmp_path, ROOMS_FILE)
+    _last_saved_payload = payload
 
 
 def norm_mode(m):

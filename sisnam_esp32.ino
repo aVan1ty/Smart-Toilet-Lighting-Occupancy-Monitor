@@ -7,9 +7,9 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-// --- KONFIGURASI WIFI ---
-const char* ssid = "vanity";
-const char* pass = "gatauluoa";
+// --- KONFIGURASI WIFI (Ganti dengan SSID & password WiFi Anda) ---
+const char* ssid = "NAMA_WIFI_ANDA";
+const char* pass = "PASSWORD_WIFI_ANDA";
 
 // --- KONFIGURASI PIN ---
 const int sensorPin = 27; // Pin OUT dari HLK-LD2410C ke GPIO 27
