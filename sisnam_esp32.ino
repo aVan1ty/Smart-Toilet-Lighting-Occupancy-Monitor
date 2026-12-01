@@ -1,7 +1,8 @@
 // ============================================================================
-// SISNAM - Sistem Monitoring & Kontrol Kamar Mandi Pintar (ESP32)
+// Smart Toilet Lighting & Occupancy Monitor (ESP32)
+// Mata Kuliah: Sistem Tertanam (SISNAM) - Kelompok 8
 // Sensor Kehadiran Radar mmWave HLK-LD2410C (GPIO 27) + Relay Lampu (GPIO 26)
-// Kelompok 8 - Mendukung Endpoint /status & /control?mode=AUTO|ON|OFF
+// Mendukung Endpoint /status & /control?mode=AUTO|ON|OFF
 // ============================================================================
 
 #include <WiFi.h>

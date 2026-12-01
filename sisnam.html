@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SISNAM - Multi-Room Monitor</title>
+  <title>Smart Toilet Lighting &amp; Occupancy Monitor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link
@@ -169,10 +169,10 @@
 
     .brand-text h1 {
       font-family: var(--font-heading);
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
-      letter-spacing: 0.05em;
+      font-size: clamp(1.25rem, 2.7vw, 1.85rem);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 1.05;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1394,8 +1394,8 @@
       <div class="brand-group">
         <div class="manga-stamp">SISNAM</div>
         <div class="brand-text">
-          <h1>Pusat kontrol <span class="kanji">局</span></h1>
-          <p>Pantau &amp; Kontrol Lampu Ruangan Otomatis</p>
+          <h1>Smart Toilet Lighting &amp; Occupancy Monitor <span class="kanji">局</span></h1>
+          <p>Mata Kuliah Sistem Tertanam · Pantau Keterisian &amp; Kontrol Lampu Otomatis</p>
         </div>
       </div>
 
@@ -1432,7 +1432,7 @@
           <form id="addRoomForm" class="add-form">
             <div class="input-box" style="flex: 1; min-width: min(100%, 220px);">
               <label for="inputRoomName">Nama Ruangan</label>
-              <input type="text" id="inputRoomName" placeholder="Contoh: Kamar Mandi Utama" required="">
+              <input type="text" id="inputRoomName" placeholder="Contoh: Toilet Lantai 1" required="">
             </div>
             <div class="input-box" style="flex: 1; min-width: min(100%, 200px);">
               <label for="inputRoomIp">Alamat Perangkat (IP)</label>
@@ -1534,9 +1534,10 @@
           <button id="btnCopyIno" class="btn-comic btn-primary btn-sm">SALIN KODE .INO</button>
         </div>
         <pre><code id="inoCodeBlock" class="mono">// ============================================================================
-// SISNAM - Sistem Monitoring &amp; Kontrol Kamar Mandi Pintar (ESP32)
+// Smart Toilet Lighting &amp; Occupancy Monitor (ESP32)
+// Mata Kuliah: Sistem Tertanam (SISNAM) - Kelompok 8
 // Sensor Kehadiran Radar mmWave HLK-LD2410C (GPIO 27) + Relay Lampu (GPIO 26)
-// Kelompok 8 - Mendukung Endpoint /status &amp; /control?mode=AUTO|ON|OFF
+// Mendukung Endpoint /status &amp; /control?mode=AUTO|ON|OFF
 // ============================================================================
 
 #include &lt;WiFi.h&gt;
@@ -1640,8 +1641,8 @@ void loop() {
         <div style="display: flex; align-items: center; gap: 0.6rem;">
           <span style="font-size: 1.6rem;">🎨</span>
           <div>
-            <h2 id="modalTitle" class="modal-title">STUDIO TEMA SISNAM</h2>
-            <p class="modal-subtitle">Pilih preset favorit atau rancang tema baru sesuai imajinasimu</p>
+            <h2 id="modalTitle" class="modal-title">STUDIO TEMA</h2>
+            <p class="modal-subtitle">Pilih preset favorit atau rancang tema baru sesuai keinginanmu</p>
           </div>
         </div>
         <button id="btnCloseThemeModal" class="btn-comic btn-sm btn-danger" aria-label="Tutup Dialog"

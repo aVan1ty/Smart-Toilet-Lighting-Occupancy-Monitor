@@ -1,7 +1,7 @@
 [
   {
     "id": "room-demo-01",
-    "name": "Kamar Mandi Utama",
+    "name": "Toilet Lantai 1",
     "ip": "192.168.1.101",
     "source": "SIM",
     "presence": true,
@@ -14,7 +14,7 @@
   },
   {
     "id": "room-demo-02",
-    "name": "Kamar Mandi Tamu",
+    "name": "Toilet Lantai 2",
     "ip": "192.168.1.102",
     "source": "SIM",
     "presence": false,

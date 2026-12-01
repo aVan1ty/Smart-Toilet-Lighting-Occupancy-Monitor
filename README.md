@@ -1,20 +1,23 @@
-# SISNAM — Sistem Monitoring & Kontrol Ruangan Pintar
+# Smart Toilet Lighting & Occupancy Monitor
 
+> Proyek Mata Kuliah **Sistem Tertanam (SISNAM)** — Kelompok 8
+
+[![Course](https://img.shields.io/badge/Mata%20Kuliah-Sistem%20Tertanam%20(SISNAM)-6A1B9A)](#-kontributor)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Hardware-ESP32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20External%20Libs-00C853)](#-panduan-menjalankan)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**SISNAM** adalah sistem IoT berbasis **ESP32**, sensor radar presensi **HLK-LD2410C (mmWave)**, dan modul **Relay** yang dilengkapi server jembatan Python lokal serta antarmuka web modern untuk memantau keberadaan orang di dalam ruangan dan mengontrol lampu secara otomatis maupun manual.
+**Smart Toilet Lighting & Occupancy Monitor** adalah proyek kuliah mata kuliah **Sistem Tertanam (SISNAM)** berbasis **ESP32**, sensor radar presensi **HLK-LD2410C (mmWave)**, dan modul **Relay**. Sistem ini dilengkapi server jembatan Python lokal serta antarmuka web modern untuk memantau keterisian bilik/ruang toilet secara real-time dan mengontrol lampu secara otomatis maupun manual.
 
 ---
 
 ## ✨ Fitur Utama
 
-- **Monitoring Multi-Ruangan Real-Time** — Pantau banyak unit ESP32 sekaligus dalam satu dashboard (status kehadiran, kondisi lampu, durasi status, jumlah deteksi, dan status koneksi).
-- **3 Mode Kontrol Lampu** — Pilih **Otomatis** (mengikuti sensor radar), **Nyalakan** (manual ON), atau **Matikan** (manual OFF) langsung dari dashboard.
-- **Mode Simulasi Uji Coba** — Uji seluruh alur deteksi dan otomatisasi lampu langsung dari browser tanpa perlu perangkat keras ESP32 terpasang.
-- **Riwayat Aktivitas Langsung** — Mencatat perubahan kehadiran dan pergantian mode lampu beserta waktu kejadian.
+- **Monitoring Keterisian Multi-Ruang Real-Time** — Pantau banyak unit ESP32 sekaligus dalam satu dashboard (status kamar mandi terisi/kosong, kondisi lampu nyala/mati, durasi status, jumlah deteksi, dan status koneksi).
+- **3 Mode Kontrol Lampu** — Pilih **Otomatis** (lampu menyala saat ada orang berdasarkan sensor radar), **Nyalakan** (manual ON), atau **Matikan** (manual OFF) langsung dari dashboard.
+- **Mode Simulasi Uji Coba** — Uji seluruh alur deteksi keterisian dan otomatisasi lampu langsung dari browser tanpa perlu perangkat keras ESP32 terpasang.
+- **Riwayat Aktivitas Langsung** — Mencatat perubahan kehadiran pengguna toilet dan pergantian mode lampu beserta waktu kejadian.
 - **Studio Tema & Kustomisasi Tampilan** — Tersedia **8 tema bawaan** (*Manga/Komik*, *Cyberpunk Neon*, *Modern Slate*, *Clean Studio*, *Retro 8-Bit Arcade*, *Matrix Hacker Terminal*, *Nordic Frost*, dan *Dracula*) serta pembuat tema kustom (*color picker*, tipografi, sudut, bayangan, pola latar, gaya indikator, *live preview*, dan Ekspor/Impor JSON).
 - **Tab Teknis & Kode Terintegrasi** — Dokumentasi pinout wiring dan kode firmware `.ino` siap salin tersedia langsung di tab teknis antarmuka web.
 
@@ -125,7 +128,7 @@ http://localhost:8080
 
 ## 👥 Kontributor
 
-Dikembangkan oleh **Kelompok 8** untuk proyek Sistem Tertanam / *Embedded Systems* (**SISNAM**).
+Dikembangkan oleh **Kelompok 8** untuk proyek tugas mata kuliah **Sistem Tertanam (SISNAM)**.
 
 ## 📄 Lisensi
 
