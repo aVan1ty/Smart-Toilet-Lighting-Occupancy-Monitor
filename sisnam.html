@@ -69,6 +69,8 @@
       --font-heading: 'Bangers', cursive;
       --font-body: 'Space Grotesk', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --font-size-room: 1.45rem;
+      --font-size-sfx: 1.4rem;
 
       /* Background & Effects */
       --bg-pattern: radial-gradient(var(--ink) 12%, transparent 13%);
@@ -137,8 +139,11 @@
     .brand-group {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 1rem;
       z-index: 1;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .manga-stamp {
@@ -154,15 +159,22 @@
       display: inline-block;
       text-transform: uppercase;
       border-radius: var(--border-radius-xs);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .brand-text h1 {
       font-family: var(--font-heading);
-      font-size: 2.2rem;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       line-height: 1;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
       color: var(--ink);
@@ -177,6 +189,11 @@
       padding: 0 0.4rem;
       box-shadow: var(--shadow-comic-xs);
       border-radius: var(--border-radius-xs);
+      display: none;
+    }
+
+    body[data-status-style="manga"] .brand-text h1 .kanji {
+      display: inline-block;
     }
 
     .brand-text p {
@@ -194,11 +211,14 @@
       align-items: center;
       gap: 0.75rem;
       z-index: 1;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* THEME BAR IN HEADER */
     .theme-bar-wrap {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.4rem;
       background: var(--nav-bg);
@@ -206,6 +226,8 @@
       border: var(--border-thick);
       box-shadow: var(--shadow-comic-sm);
       border-radius: var(--border-radius-sm);
+      max-width: 100%;
+      min-width: 0;
     }
 
     .theme-label {
@@ -216,6 +238,7 @@
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      white-space: nowrap;
     }
 
     .theme-dropdown {
@@ -229,7 +252,9 @@
       box-shadow: var(--shadow-comic-xs);
       border-radius: var(--border-radius-xs);
       outline: none;
-      max-width: 210px;
+      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .btn-theme-manage {
@@ -242,12 +267,15 @@
     /* Manga Tab Switcher */
     .nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       background: var(--nav-bg);
       padding: 0.35rem;
       border: var(--border-thick);
       box-shadow: var(--shadow-comic-sm);
       border-radius: var(--border-radius-sm);
+      max-width: 100%;
+      min-width: 0;
     }
 
     .nav-tabs button {
@@ -263,6 +291,9 @@
       cursor: pointer;
       transition: all 0.1s ease;
       border-radius: var(--border-radius-xs);
+      flex: 1 1 auto;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .nav-tabs button:hover {
@@ -295,6 +326,10 @@
       position: absolute;
       top: -14px;
       left: 20px;
+      max-width: calc(100% - 40px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       background: var(--ribbon-bg);
       color: var(--ribbon-color);
       font-family: var(--font-heading);
@@ -420,7 +455,7 @@
        ======================================================== */
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
       gap: 1.5rem;
       margin-bottom: 2rem;
     }
@@ -429,7 +464,7 @@
       background: var(--panel-bg);
       border: var(--border-heavy);
       box-shadow: var(--shadow-comic);
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -437,6 +472,8 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
       border-radius: var(--border-radius);
       color: var(--ink);
+      min-width: 0;
+      overflow: hidden;
     }
 
     .room-card:hover {
@@ -448,6 +485,8 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.65rem;
       border-bottom: var(--border-thick);
       padding-bottom: 0.85rem;
     }
@@ -455,25 +494,31 @@
     .room-title-area {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.3rem;
+      min-width: 0;
+      flex: 1 1 160px;
     }
 
     .room-name {
       font-family: var(--font-heading);
-      font-size: 1.45rem;
+      font-size: var(--font-size-room, 1.35rem);
       letter-spacing: 0.04em;
-      line-height: 1.1;
+      line-height: 1.15;
       text-transform: uppercase;
       color: var(--ink);
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .room-meta {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.35rem 0.5rem;
       font-size: 0.75rem;
       font-weight: 800;
       color: var(--text-muted);
+      min-width: 0;
     }
 
     /* Badges */
@@ -488,6 +533,8 @@
       text-transform: uppercase;
       box-shadow: var(--shadow-comic-xs);
       border-radius: var(--border-radius-xs);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .badge-online {
@@ -516,6 +563,7 @@
       border: 2px dashed var(--ink);
       padding: 0.6rem 0.8rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
@@ -528,13 +576,20 @@
     /* Status Display Panels */
     .status-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    @media (max-width: 360px) {
+      .status-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .status-panel-box {
       border: var(--border-thick);
-      padding: 0.75rem;
+      padding: 0.7rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -544,6 +599,8 @@
       color: var(--ink);
       border-radius: var(--border-radius-sm);
       transition: background-color 0.15s ease, border-color 0.15s ease;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .status-panel-box.occupied {
@@ -559,26 +616,37 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.5rem;
+      font-size: 0.68rem;
       font-weight: 900;
       text-transform: uppercase;
+      line-height: 1.25;
       border-bottom: 2px dashed var(--border-dashed);
-      padding-bottom: 0.3rem;
-      margin-bottom: 0.4rem;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.45rem;
       color: var(--ink);
+    }
+
+    .box-header .mono {
+      white-space: nowrap;
     }
 
     .sfx-text {
       font-family: var(--font-heading);
-      font-size: 1.5rem;
+      font-size: var(--font-size-sfx, 1.3rem);
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 1.15;
       margin: 0.2rem 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.35rem;
       color: var(--ink);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .sfx-sub {
@@ -586,6 +654,8 @@
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .sfx-bubble {
@@ -599,6 +669,7 @@
       border: 2px solid var(--ink);
       transform: var(--bubble-transform);
       border-radius: var(--border-radius-xs);
+      white-space: nowrap;
     }
 
     .sfx-bubble.green {
@@ -611,10 +682,95 @@
       color: #fff;
     }
 
+    /* Non-Manga Clean LED & Tech Signal Indicators */
+    .status-led {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid var(--ink);
+    }
+
+    body[data-theme="matrix"] .status-led,
+    body[data-theme="arcade"] .status-led {
+      border-radius: var(--border-radius-xs);
+    }
+
+    .status-led.led-alert {
+      background: var(--red-accent);
+      box-shadow: 0 0 8px var(--red-accent);
+      animation: sisnamPulse 1.6s ease-in-out infinite;
+    }
+
+    .status-led.led-safe {
+      background: var(--green-safe);
+      box-shadow: 0 0 6px var(--green-safe);
+    }
+
+    .status-led.led-on {
+      background: var(--yellow-action);
+      box-shadow: 0 0 8px var(--yellow-action);
+      animation: sisnamPulse 1.6s ease-in-out infinite;
+    }
+
+    .status-led.led-off {
+      background: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.4rem;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--border-radius-xs);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .signal-pill.sig-alert {
+      background: var(--red-accent);
+      color: #fff;
+    }
+
+    .signal-pill.sig-safe {
+      background: var(--green-safe);
+      color: var(--active-btn-color, var(--ink));
+    }
+
+    .signal-pill.sig-on {
+      background: var(--yellow-action);
+      color: var(--active-btn-color, var(--ink));
+    }
+
+    .signal-pill.sig-off {
+      background: var(--btn-default-bg);
+      color: var(--text-muted);
+    }
+
+    @keyframes sisnamPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.55;
+        transform: scale(0.88);
+      }
+    }
+
     /* Mode Buttons Strip */
     .mode-comic-group {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.4rem;
       background: var(--mode-group-bg);
       padding: 0.35rem;
@@ -626,7 +782,7 @@
     .mode-comic-group button {
       font-family: var(--font-body);
       font-weight: 900;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       padding: 0.5rem 0.25rem;
       border: 2px solid var(--ink);
@@ -635,6 +791,8 @@
       cursor: pointer;
       transition: all 0.1s;
       border-radius: var(--border-radius-xs);
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .mode-comic-group button:hover {
@@ -652,6 +810,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
       font-size: 0.75rem;
       font-weight: 800;
       border-top: var(--border-thick);
@@ -804,6 +964,7 @@
       max-height: 90vh;
       overflow-y: auto;
       margin: auto;
+      padding: 1.5rem;
       background: var(--panel-bg);
       border: var(--border-heavy);
       box-shadow: var(--shadow-comic-lg);
@@ -816,6 +977,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
       border-bottom: var(--border-thick);
       padding-bottom: 0.75rem;
       margin-bottom: 1rem;
@@ -871,7 +1033,7 @@
     /* Preset Grid */
     .preset-theme-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
       gap: 1rem;
     }
 
@@ -887,6 +1049,7 @@
       border-radius: var(--border-radius-sm);
       position: relative;
       cursor: pointer;
+      min-width: 0;
     }
 
     .preset-card:hover {
@@ -896,14 +1059,15 @@
 
     .preset-card.active-theme-card {
       border-color: var(--yellow-action);
-      outline: 2px solid var(--yellow-action);
-      box-shadow: var(--shadow-comic);
+      box-shadow: 0 0 0 2px var(--yellow-action), var(--shadow-comic);
     }
 
     .preset-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     .preset-name {
@@ -931,7 +1095,7 @@
     /* Creator Layout */
     .creator-layout {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: minmax(0, 1fr) 340px;
       gap: 1.5rem;
     }
 
@@ -939,6 +1103,10 @@
       .creator-layout {
         grid-template-columns: 1fr;
       }
+    }
+
+    .creator-form-wrap {
+      min-width: 0;
     }
 
     .form-label {
@@ -964,7 +1132,7 @@
 
     .color-pickers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
       gap: 0.75rem;
     }
 
@@ -972,6 +1140,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      min-width: 0;
     }
 
     .color-item label {
@@ -985,6 +1154,7 @@
       display: flex;
       align-items: center;
       gap: 0.4rem;
+      min-width: 0;
     }
 
     .color-input-pair input[type="color"] {
@@ -995,10 +1165,12 @@
       cursor: pointer;
       box-shadow: var(--shadow-comic-xs);
       border-radius: var(--border-radius-xs);
+      flex-shrink: 0;
     }
 
     .color-hex-input {
       flex: 1;
+      min-width: 0;
       padding: 0.4rem 0.5rem;
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -1006,7 +1178,7 @@
 
     .style-controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
       gap: 0.75rem;
       margin-bottom: 1.25rem;
     }
@@ -1015,6 +1187,12 @@
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .style-item select {
+      min-width: 0;
+      width: 100%;
     }
 
     .style-item label {
@@ -1026,6 +1204,7 @@
 
     .creator-btn-row {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.75rem;
       margin-top: 1rem;
     }
@@ -1041,6 +1220,7 @@
       border-radius: var(--border-radius-sm);
       position: sticky;
       top: 0;
+      min-width: 0;
     }
 
     .preview-badge {
@@ -1062,30 +1242,33 @@
       flex-direction: column;
       gap: 0.75rem;
       transition: all 0.15s ease;
+      overflow: hidden;
     }
 
     .preview-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 0.5rem;
       border-bottom-width: 2px;
       border-bottom-style: solid;
       padding-bottom: 0.5rem;
     }
 
     .preview-room-title {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .preview-room-meta {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.4rem;
       align-items: center;
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
     }
 
     .preview-badge-status {
@@ -1095,6 +1278,7 @@
       border-width: 1px;
       border-style: solid;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .preview-tag {
@@ -1103,11 +1287,12 @@
       padding: 0.15rem 0.35rem;
       border-width: 1px;
       border-style: solid;
+      white-space: nowrap;
     }
 
     .preview-status-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0.5rem;
     }
 
@@ -1117,7 +1302,9 @@
       border-style: solid;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.25rem;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .preview-cell-lbl {
@@ -1128,11 +1315,13 @@
     }
 
     .preview-cell-val {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
+      min-width: 0;
     }
 
     .preview-sfx {
@@ -1141,11 +1330,12 @@
       border-width: 1px;
       border-style: solid;
       display: inline-block;
+      white-space: nowrap;
     }
 
     .preview-mode-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.25rem;
       padding: 0.25rem;
       border-width: 2px;
@@ -1160,6 +1350,7 @@
       border-style: solid;
       cursor: default;
       text-align: center;
+      min-width: 0;
     }
 
     .preview-footer {
@@ -1204,7 +1395,7 @@
         <div class="manga-stamp">SISNAM</div>
         <div class="brand-text">
           <h1>Pusat kontrol <span class="kanji">局</span></h1>
-          <p>ESP32 mmWave Radar &amp; Smart Relay Controller</p>
+          <p>Pantau &amp; Kontrol Lampu Ruangan Otomatis</p>
         </div>
       </div>
 
@@ -1236,26 +1427,26 @@
     <div id="viewMonitor">
       <!-- Toolbar / Tambah Ruangan -->
       <div class="manga-panel">
-        <div class="panel-ribbon">TAMBAH UNIT</div>
+        <div class="panel-ribbon">TAMBAH RUANGAN</div>
         <div class="toolbar-content">
           <form id="addRoomForm" class="add-form">
-            <div class="input-box" style="flex: 1; min-width: 220px;">
-              <label for="inputRoomName">Nama Ruangan / Sektor</label>
+            <div class="input-box" style="flex: 1; min-width: min(100%, 220px);">
+              <label for="inputRoomName">Nama Ruangan</label>
               <input type="text" id="inputRoomName" placeholder="Contoh: Kamar Mandi Utama" required="">
             </div>
-            <div class="input-box" style="flex: 1; min-width: 200px;">
-              <label for="inputRoomIp">IP Address Node (ESP32)</label>
+            <div class="input-box" style="flex: 1; min-width: min(100%, 200px);">
+              <label for="inputRoomIp">Alamat Perangkat (IP)</label>
               <input type="text" id="inputRoomIp" class="mono" placeholder="192.168.1.105" required="">
             </div>
-            <div class="input-box" style="width: 160px;">
-              <label for="inputRoomSource">Tipe Sinyal</label>
+            <div class="input-box" style="width: min(100%, 175px);">
+              <label for="inputRoomSource">Mode Koneksi</label>
               <select id="inputRoomSource">
-                <option value="LIVE">Live Hardware</option>
-                <option value="SIM">Simulasi</option>
+                <option value="LIVE">Perangkat Asli (Live)</option>
+                <option value="SIM">Simulasi Uji Coba</option>
               </select>
             </div>
             <div style="align-self: flex-end;">
-              <button type="submit" class="btn-comic btn-primary">+ AKTIFKAN NODE</button>
+              <button type="submit" class="btn-comic btn-primary">+ TAMBAH RUANGAN</button>
             </div>
           </form>
         </div>
@@ -1271,26 +1462,26 @@
         <div class="panel-ribbon">RIWAYAT AKTIVITAS</div>
         <div
           style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; margin-top: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">Realtime Hardware Events
-            Transmission</span>
-          <button id="btnClearLog" class="btn-comic btn-sm">BERSIHKAN LOG</button>
+          <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">Catatan perubahan status ruangan
+            secara langsung</span>
+          <button id="btnClearLog" class="btn-comic btn-sm">HAPUS RIWAYAT</button>
         </div>
         <div class="log-panel-wrap">
           <table>
             <thead>
               <tr>
-                <th>TIMESTAMP</th>
-                <th>SEKTOR / RUANG</th>
-                <th>IP / MODE</th>
-                <th>RADAR MMWAVE</th>
-                <th>RELAY STATUS</th>
-                <th>CATATAN SISTEM</th>
+                <th>WAKTU</th>
+                <th>RUANGAN</th>
+                <th>ALAMAT IP</th>
+                <th>KEHADIRAN</th>
+                <th>LAMPU</th>
+                <th>KETERANGAN</th>
               </tr>
             </thead>
             <tbody id="logBody" class="mono">
               <tr>
-                <td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">BELUM ADA
-                  AKTIVITAS DETEKSI</td>
+                <td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">Belum ada catatan
+                  aktivitas.</td>
               </tr>
             </tbody>
           </table>
@@ -1443,7 +1634,7 @@ void loop() {
        MODAL: STUDIO PEMBUAT & PENGELOLA TEMA
        ======================================================== -->
   <div id="themeStudioModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card manga-panel">
+    <div class="modal-card">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 0.6rem;">
           <span style="font-size: 1.6rem;">🎨</span>
@@ -1598,6 +1789,15 @@ void loop() {
                   <option value="none">Polos Bersih (Clean)</option>
                 </select>
               </div>
+
+              <div class="style-item">
+                <label for="styleStatusBadge">Indikator Status</label>
+                <select id="styleStatusBadge">
+                  <option value="led">Indikator LED (Modern / Tech)</option>
+                  <option value="signal">Tag Sinyal (DETECT / IDLE)</option>
+                  <option value="manga">Komik SFX (DONN!! / KACHI)</option>
+                </select>
+              </div>
             </div>
 
             <div class="creator-btn-row">
@@ -1619,7 +1819,7 @@ void loop() {
                   <div>
                     <div class="preview-room-title">RUANG SAMPLE</div>
                     <div class="preview-room-meta">
-                      <span class="preview-badge-status">ONLINE (-55 dBm)</span>
+                      <span class="preview-badge-status">ONLINE</span>
                       <span class="mono" style="font-size:0.7rem;">192.168.1.100</span>
                     </div>
                   </div>
@@ -1628,24 +1828,25 @@ void loop() {
 
                 <div class="preview-status-grid">
                   <div class="preview-status-cell preview-cell-occupied">
-                    <div class="preview-cell-lbl">RADAR SENSOR</div>
-                    <div class="preview-cell-val"><span class="preview-sfx">DONN!</span> TERISI</div>
+                    <div class="preview-cell-lbl">STATUS RUANGAN</div>
+                    <div class="preview-cell-val" id="previewRadarVal"><span class="preview-sfx">DONN!</span> TERISI
+                    </div>
                   </div>
                   <div class="preview-status-cell preview-cell-lamp">
-                    <div class="preview-cell-lbl">RELAY LAMPU</div>
-                    <div class="preview-cell-val"><span class="preview-sfx">PIKA!</span> NYALA</div>
+                    <div class="preview-cell-lbl">LAMPU RUANGAN</div>
+                    <div class="preview-cell-val" id="previewLampVal"><span class="preview-sfx">PIKA!</span> NYALA</div>
                   </div>
                 </div>
 
                 <div class="preview-mode-bar">
-                  <button class="preview-mode-btn">AUTO</button>
-                  <button class="preview-mode-btn preview-mode-active">PAKSA ON</button>
-                  <button class="preview-mode-btn">OFF</button>
+                  <button class="preview-mode-btn">OTOMATIS</button>
+                  <button class="preview-mode-btn preview-mode-active">NYALAKAN</button>
+                  <button class="preview-mode-btn">MATIKAN</button>
                 </div>
 
                 <div class="preview-footer">
                   <span>DURASI: 00:15:30</span>
-                  <span>TRIGGER: 3x</span>
+                  <span>TERDETEKSI: 3x</span>
                 </div>
               </div>
             </div>
@@ -1704,6 +1905,7 @@ void loop() {
           name: '💥 Manga / Komik (Stitch)',
           description: 'Tema asli Google Stitch berorientasi manga screentone, teks Bangers, dan drop-shadow komik.',
           category: 'comic',
+          statusStyle: 'manga',
           previewColors: ['#fbf7ee', '#ffffff', '#0d0d0d', '#ffe600', '#ff2a2a'],
           variables: {
             '--ink': '#0d0d0d',
@@ -1748,6 +1950,8 @@ void loop() {
             '--font-heading': "'Bangers', cursive",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.45rem',
+            '--font-size-sfx': '1.4rem',
             '--bg-pattern': 'radial-gradient(#0d0d0d 12%, transparent 13%)',
             '--bg-pattern-size': '14px 14px',
             '--header-speedlines': 'repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.04) 0deg 10deg, transparent 10deg 20deg)',
@@ -1760,6 +1964,7 @@ void loop() {
           name: '⚡ Cyberpunk Neon (Dark)',
           description: 'Obsidian gelap pekat dengan pendaran neon cyan dan magenta futuristik berkilau.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#08090f', '#121420', '#00f0ff', '#ff0055', '#00ff9d'],
           variables: {
             '--ink': '#e2f7ff',
@@ -1804,6 +2009,8 @@ void loop() {
             '--font-heading': "'Orbitron', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.15rem',
+            '--font-size-sfx': '1.1rem',
             '--bg-pattern': 'linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px)',
             '--bg-pattern-size': '26px 26px',
             '--header-speedlines': 'none',
@@ -1816,6 +2023,7 @@ void loop() {
           name: '🌌 Modern Slate (Dark)',
           description: 'Antarmuka modern gaya dashboard SaaS dengan nuansa slate navy gelap dan bayangan halus.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#0f172a', '#1e293b', '#38bdf8', '#ef4444', '#10b981'],
           variables: {
             '--ink': '#f1f5f9',
@@ -1860,6 +2068,8 @@ void loop() {
             '--font-heading': "'Space Grotesk', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.25rem',
+            '--font-size-sfx': '1.2rem',
             '--bg-pattern': 'radial-gradient(#334155 1.5px, transparent 1.5px)',
             '--bg-pattern-size': '24px 24px',
             '--header-speedlines': 'none',
@@ -1872,6 +2082,7 @@ void loop() {
           name: '☕ Clean Studio (Light)',
           description: 'Desain terang bersih, minimalis profesional dengan aksen electric blue yang menenangkan.',
           category: 'light',
+          statusStyle: 'led',
           previewColors: ['#f8fafc', '#ffffff', '#2563eb', '#dc2626', '#16a34a'],
           variables: {
             '--ink': '#0f172a',
@@ -1916,6 +2127,8 @@ void loop() {
             '--font-heading': "'Space Grotesk', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.25rem',
+            '--font-size-sfx': '1.2rem',
             '--bg-pattern': 'radial-gradient(#e2e8f0 1.5px, transparent 1.5px)',
             '--bg-pattern-size': '20px 20px',
             '--header-speedlines': 'none',
@@ -1928,6 +2141,7 @@ void loop() {
           name: '👾 Retro 8-Bit Arcade',
           description: 'Gaya mesin arcade klasik tahun 90an dengan warna ungu neon, kuning retro, dan hot pink.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#120a2a', '#201242', '#ffd000', '#ff2a6d', '#05ffa1'],
           variables: {
             '--ink': '#ffffff',
@@ -1972,6 +2186,8 @@ void loop() {
             '--font-heading': "'Space Grotesk', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.25rem',
+            '--font-size-sfx': '1.2rem',
             '--bg-pattern': 'radial-gradient(#4a2b99 15%, transparent 16%)',
             '--bg-pattern-size': '16px 16px',
             '--header-speedlines': 'none',
@@ -1984,6 +2200,7 @@ void loop() {
           name: '🌿 Matrix Hacker Terminal',
           description: 'Nuansa layar terminal hacker hijau monokrom lengkap dengan efek scanline CRT retro.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#050805', '#09120a', '#00ff66', '#ff3333', '#00ffcc'],
           variables: {
             '--ink': '#00ff66',
@@ -2028,6 +2245,8 @@ void loop() {
             '--font-heading': "'JetBrains Mono', monospace",
             '--font-body': "'JetBrains Mono', monospace",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.15rem',
+            '--font-size-sfx': '1.15rem',
             '--bg-pattern': 'repeating-linear-gradient(0deg, rgba(0, 255, 102, 0.04), rgba(0, 255, 102, 0.04) 1px, transparent 1px, transparent 3px)',
             '--bg-pattern-size': '100% 3px',
             '--header-speedlines': 'none',
@@ -2040,6 +2259,7 @@ void loop() {
           name: '🧊 Nordic Frost Aurora',
           description: 'Palet kutub utara yang dingin, tenang dengan sentuhan aurora pastel lembut.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#1e222a', '#242933', '#88c0d0', '#bf616a', '#a3be8c'],
           variables: {
             '--ink': '#eceff4',
@@ -2084,6 +2304,8 @@ void loop() {
             '--font-heading': "'Space Grotesk', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.25rem',
+            '--font-size-sfx': '1.2rem',
             '--bg-pattern': 'radial-gradient(#3b4252 1.5px, transparent 1.5px)',
             '--bg-pattern-size': '22px 22px',
             '--header-speedlines': 'none',
@@ -2096,6 +2318,7 @@ void loop() {
           name: '🧛 Dracula Vampire Dark',
           description: 'Tema legendaris dengan latar ungu gelap pekat dipadukan aksen lavender, pink, dan cyan.',
           category: 'dark',
+          statusStyle: 'led',
           previewColors: ['#1e1f29', '#282a36', '#bd93f9', '#ff5555', '#50fa7b'],
           variables: {
             '--ink': '#f8f8f2',
@@ -2140,6 +2363,8 @@ void loop() {
             '--font-heading': "'Space Grotesk', sans-serif",
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': '1.25rem',
+            '--font-size-sfx': '1.2rem',
             '--bg-pattern': 'radial-gradient(#44475a 1.5px, transparent 1.5px)',
             '--bg-pattern-size': '20px 20px',
             '--header-speedlines': 'none',
@@ -2153,16 +2378,26 @@ void loop() {
       // THEME MANAGER CLASS
       // ----------------------------------------------------
       class ThemeManager {
-        constructor() {
+        constructor(onThemeChange) {
+          this.onThemeChange = onThemeChange;
           this.activeThemeId = localStorage.getItem('sisnam_active_theme') || 'manga';
           this.customThemes = this.loadCustomThemes();
           this.editingThemeId = null;
+          this.currentStatusStyle = 'manga';
           this.initElements();
           this.bindEvents();
           this.renderPresets();
           this.updateDropdown();
           this.applyTheme(this.activeThemeId, false);
+          const initBase = PRESET_THEMES[this.activeThemeId] ? this.activeThemeId : 'manga';
+          this.el.basePresetSelect.value = initBase;
+          this.populateCreatorFromPreset(initBase);
           this.updateSavedThemesList();
+        }
+
+        getStatusStyle(themeObj, themeId) {
+          if (themeObj && themeObj.statusStyle) return themeObj.statusStyle;
+          return themeId === 'manga' ? 'manga' : 'led';
         }
 
         loadCustomThemes() {
@@ -2219,6 +2454,7 @@ void loop() {
             styleRadius: document.getElementById('styleRadius'),
             styleShadow: document.getElementById('styleShadow'),
             stylePattern: document.getElementById('stylePattern'),
+            styleStatusBadge: document.getElementById('styleStatusBadge'),
             livePreviewContainer: document.getElementById('livePreviewContainer'),
             btnSaveCustomTheme: document.getElementById('btnSaveCustomTheme'),
             btnResetCreator: document.getElementById('btnResetCreator'),
@@ -2317,6 +2553,7 @@ void loop() {
           this.el.styleRadius.addEventListener('change', () => this.updateLivePreview());
           this.el.styleShadow.addEventListener('change', () => this.updateLivePreview());
           this.el.stylePattern.addEventListener('change', () => this.updateLivePreview());
+          this.el.styleStatusBadge.addEventListener('change', () => this.updateLivePreview());
 
           // Save custom theme button
           this.el.btnSaveCustomTheme.addEventListener('click', () => this.saveCurrentThemeFromCreator());
@@ -2325,6 +2562,7 @@ void loop() {
           this.el.btnResetCreator.addEventListener('click', () => {
             this.editingThemeId = null;
             this.el.btnSaveCustomTheme.textContent = '💾 SIMPAN & TERAPKAN TEMA';
+            this.el.basePresetSelect.value = 'manga';
             this.populateCreatorFromPreset('manga');
             this.el.customThemeName.value = '';
             this.updateLivePreview();
@@ -2357,7 +2595,7 @@ void loop() {
           if (this.customThemes.length > 0) {
             html += '<optgroup label="🌟 Tema Kustom Kamu">';
             this.customThemes.forEach(t => {
-              html += `<option value="${t.id}">🌟 ${t.name}</option>`;
+              html += `<option value="${t.id}">🌟 ${escapeHtml(t.name)}</option>`;
             });
             html += '</optgroup>';
           }
@@ -2430,6 +2668,7 @@ void loop() {
           }
 
           this.activeThemeId = themeId;
+          this.currentStatusStyle = this.getStatusStyle(themeObj, themeId);
           if (save) {
             localStorage.setItem('sisnam_active_theme', themeId);
           }
@@ -2440,17 +2679,24 @@ void loop() {
           for (const prop in vars) {
             root.style.setProperty(prop, vars[prop]);
           }
+          if (!vars['--font-size-room']) {
+            const hFont = vars['--font-heading'] || '';
+            const isWide = hFont.includes('Orbitron') || hFont.includes('Mono');
+            root.style.setProperty('--font-size-room', hFont.includes('Bangers') ? '1.45rem' : (isWide ? '1.15rem' : '1.25rem'));
+            root.style.setProperty('--font-size-sfx', hFont.includes('Bangers') ? '1.4rem' : (isWide ? '1.1rem' : '1.2rem'));
+          }
 
           document.body.setAttribute('data-theme', themeId);
+          document.body.setAttribute('data-status-style', this.currentStatusStyle);
           this.el.themeSelector.value = themeId;
           this.highlightActivePreset();
           this.updateSavedThemesList();
+          if (typeof this.onThemeChange === 'function') {
+            this.onThemeChange(this.currentStatusStyle, themeId);
+          }
         }
 
-        populateCreatorFromPreset(presetKey) {
-          const t = PRESET_THEMES[presetKey] || PRESET_THEMES['manga'];
-          const v = t.variables;
-
+        populateCreatorFromVariables(v, statusStyle) {
           this.el.colorPaper.value = v['--paper'] || '#fbf7ee';
           this.el.colorPaperHex.value = v['--paper'] || '#fbf7ee';
           this.el.colorPanel.value = v['--panel-bg'] || '#ffffff';
@@ -2493,6 +2739,13 @@ void loop() {
           } else {
             this.el.stylePattern.value = 'none';
           }
+
+          this.el.styleStatusBadge.value = statusStyle || 'led';
+        }
+
+        populateCreatorFromPreset(presetKey) {
+          const t = PRESET_THEMES[presetKey] || PRESET_THEMES['manga'];
+          this.populateCreatorFromVariables(t.variables, this.getStatusStyle(t, presetKey));
         }
 
         buildVariablesFromCreator() {
@@ -2506,9 +2759,21 @@ void loop() {
 
           // Font selection
           let headingFont = "'Space Grotesk', sans-serif";
-          if (this.el.styleFontHeading.value === 'bangers') headingFont = "'Bangers', cursive";
-          else if (this.el.styleFontHeading.value === 'orbitron') headingFont = "'Orbitron', sans-serif";
-          else if (this.el.styleFontHeading.value === 'mono') headingFont = "'JetBrains Mono', monospace";
+          let roomFontSize = '1.25rem';
+          let sfxFontSize = '1.2rem';
+          if (this.el.styleFontHeading.value === 'bangers') {
+            headingFont = "'Bangers', cursive";
+            roomFontSize = '1.45rem';
+            sfxFontSize = '1.4rem';
+          } else if (this.el.styleFontHeading.value === 'orbitron') {
+            headingFont = "'Orbitron', sans-serif";
+            roomFontSize = '1.15rem';
+            sfxFontSize = '1.1rem';
+          } else if (this.el.styleFontHeading.value === 'mono') {
+            headingFont = "'JetBrains Mono', monospace";
+            roomFontSize = '1.15rem';
+            sfxFontSize = '1.15rem';
+          }
 
           // Radius selection
           let radMain = '8px', radSm = '6px', radXs = '4px';
@@ -2551,6 +2816,7 @@ void loop() {
           }
 
           const isDark = this.isColorDark(paper);
+          const statusStyle = this.el.styleStatusBadge.value || 'led';
 
           return {
             '--ink': ink,
@@ -2595,16 +2861,19 @@ void loop() {
             '--font-heading': headingFont,
             '--font-body': "'Space Grotesk', sans-serif",
             '--font-mono': "'JetBrains Mono', monospace",
+            '--font-size-room': roomFontSize,
+            '--font-size-sfx': sfxFontSize,
             '--bg-pattern': bgPattern,
             '--bg-pattern-size': bgSize,
             '--header-speedlines': 'none',
-            '--stamp-transform': 'none',
-            '--bubble-transform': 'none'
+            '--stamp-transform': statusStyle === 'manga' ? 'rotate(-4deg)' : 'none',
+            '--bubble-transform': statusStyle === 'manga' ? 'rotate(-6deg)' : 'none'
           };
         }
 
         updateLivePreview() {
           const v = this.buildVariablesFromCreator();
+          const statusStyle = this.el.styleStatusBadge.value || 'led';
           const p = this.el.livePreviewContainer;
 
           p.style.backgroundColor = v['--paper'];
@@ -2647,13 +2916,21 @@ void loop() {
           lampCell.style.borderColor = v['--ink'];
           lampCell.style.borderRadius = v['--border-radius-xs'];
 
-          const sfxs = miniCard.querySelectorAll('.preview-sfx');
-          sfxs[0].style.backgroundColor = v['--red-accent'];
-          sfxs[0].style.color = '#fff';
-          sfxs[0].style.fontFamily = v['--font-heading'];
-          sfxs[1].style.backgroundColor = v['--yellow-action'];
-          sfxs[1].style.color = v['--active-btn-color'];
-          sfxs[1].style.fontFamily = v['--font-heading'];
+          const radarVal = document.getElementById('previewRadarVal');
+          const lampVal = document.getElementById('previewLampVal');
+          if (statusStyle === 'manga') {
+            radarVal.innerHTML = `<span class="preview-sfx" style="background:${v['--red-accent']};color:#fff;font-family:${v['--font-heading']};border-color:${v['--ink']};border-radius:${v['--border-radius-xs']};">DONN!</span> TERISI`;
+            lampVal.innerHTML = `<span class="preview-sfx" style="background:${v['--yellow-action']};color:${v['--active-btn-color']};font-family:${v['--font-heading']};border-color:${v['--ink']};border-radius:${v['--border-radius-xs']};">PIKA!</span> NYALA`;
+          } else if (statusStyle === 'signal') {
+            radarVal.innerHTML = `<span class="preview-sfx" style="background:${v['--red-accent']};color:#fff;font-family:${v['--font-mono']};border-color:${v['--ink']};border-radius:${v['--border-radius-xs']};">DETECT</span> TERISI`;
+            lampVal.innerHTML = `<span class="preview-sfx" style="background:${v['--yellow-action']};color:${v['--active-btn-color']};font-family:${v['--font-mono']};border-color:${v['--ink']};border-radius:${v['--border-radius-xs']};">AKTIF</span> NYALA`;
+          } else {
+            const ledRad = this.el.styleRadius.value === 'sharp' ? '1px' : '50%';
+            radarVal.innerHTML = `<span class="status-led" style="background:${v['--red-accent']};box-shadow:0 0 8px ${v['--red-accent']};border-color:${v['--ink']};border-radius:${ledRad};"></span> TERISI`;
+            lampVal.innerHTML = `<span class="status-led" style="background:${v['--yellow-action']};box-shadow:0 0 8px ${v['--yellow-action']};border-color:${v['--ink']};border-radius:${ledRad};"></span> NYALA`;
+          }
+          radarVal.style.fontFamily = v['--font-heading'];
+          lampVal.style.fontFamily = v['--font-heading'];
 
           const modeBar = miniCard.querySelector('.preview-mode-bar');
           modeBar.style.backgroundColor = v['--mode-group-bg'];
@@ -2687,6 +2964,7 @@ void loop() {
           }
 
           const variables = this.buildVariablesFromCreator();
+          const statusStyle = this.el.styleStatusBadge.value || 'led';
           const previewColors = [
             variables['--paper'],
             variables['--panel-bg'],
@@ -2699,6 +2977,7 @@ void loop() {
             const existing = this.customThemes.find(t => t.id === this.editingThemeId);
             if (existing) {
               existing.name = name;
+              existing.statusStyle = statusStyle;
               existing.variables = variables;
               existing.previewColors = previewColors;
               this.saveCustomThemes();
@@ -2719,6 +2998,7 @@ void loop() {
             name,
             description: `Tema kustom kreasi pengguna dibuat pada ${new Date().toLocaleDateString('id-ID')}.`,
             category: 'custom',
+            statusStyle,
             previewColors,
             variables
           };
@@ -2755,22 +3035,7 @@ void loop() {
           this.editingThemeId = themeId;
           this.el.btnSaveCustomTheme.textContent = '💾 PERBARUI TEMA KUSTOM';
           this.el.customThemeName.value = target.name;
-          const v = target.variables;
-
-          this.el.colorPaper.value = v['--paper'] || '#fbf7ee';
-          this.el.colorPaperHex.value = v['--paper'] || '#fbf7ee';
-          this.el.colorPanel.value = v['--panel-bg'] || '#ffffff';
-          this.el.colorPanelHex.value = v['--panel-bg'] || '#ffffff';
-          this.el.colorInk.value = v['--ink'] || '#0d0d0d';
-          this.el.colorInkHex.value = v['--ink'] || '#0d0d0d';
-          this.el.colorYellow.value = v['--yellow-action'] || '#ffe600';
-          this.el.colorYellowHex.value = v['--yellow-action'] || '#ffe600';
-          this.el.colorRed.value = v['--red-accent'] || '#ff2a2a';
-          this.el.colorRedHex.value = v['--red-accent'] || '#ff2a2a';
-          this.el.colorGreen.value = v['--green-safe'] || '#00e575';
-          this.el.colorGreenHex.value = v['--green-safe'] || '#00e575';
-          this.el.colorCyan.value = v['--cyan-tech'] || '#00f0ff';
-          this.el.colorCyanHex.value = v['--cyan-tech'] || '#00f0ff';
+          this.populateCreatorFromVariables(target.variables, this.getStatusStyle(target, themeId));
 
           this.el.tabThemeCreator.click();
           this.updateLivePreview();
@@ -2940,9 +3205,37 @@ void loop() {
         renderLogs();
       }
 
+      function formatModeLabel(mode) {
+        if (mode === 'ON' || mode === 'MANUAL_ON') return 'Manual Nyala';
+        if (mode === 'OFF' || mode === 'MANUAL_OFF') return 'Manual Mati';
+        return 'Otomatis';
+      }
+
+      function getLampDesc(room) {
+        if (room.mode === 'ON' || room.mode === 'MANUAL_ON') return 'Dinyalakan manual';
+        if (room.mode === 'OFF' || room.mode === 'MANUAL_OFF') return 'Dimatikan manual';
+        return room.lamp ? 'Menyala otomatis' : 'Padam otomatis';
+      }
+
+      function getConnMeta(room) {
+        if (room.source === 'SIM') {
+          return { cls: 'comic-badge badge-sim', text: 'SIMULASI', title: 'Mode simulasi uji coba' };
+        }
+        if (room.online) {
+          let rssiInfo = 'Perangkat terhubung';
+          if (typeof room.rssi === 'number') {
+            if (room.rssi >= -60) rssiInfo = 'Koneksi WiFi sangat kuat';
+            else if (room.rssi >= -75) rssiInfo = 'Koneksi WiFi baik';
+            else rssiInfo = 'Koneksi WiFi lemah';
+          }
+          return { cls: 'comic-badge badge-online', text: 'ONLINE', title: rssiInfo };
+        }
+        return { cls: 'comic-badge badge-offline', text: 'OFFLINE', title: 'Perangkat tidak terhubung' };
+      }
+
       function renderLogs() {
         if (state.logs.length === 0) {
-          el.logBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">BELUM ADA AKTIVITAS DETEKSI</td></tr>';
+          el.logBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">Belum ada catatan aktivitas.</td></tr>';
           return;
         }
         el.logBody.innerHTML = state.logs.map(row => `
@@ -2952,12 +3245,12 @@ void loop() {
             <td>${escapeHtml(row.ip)}</td>
             <td>
               <span class="comic-badge ${row.presence ? 'badge-offline' : 'badge-online'}">
-                ${row.presence ? 'TERISI (ADA ORANG)' : 'KOSONG'}
+                ${row.presence ? 'ADA ORANG' : 'KOSONG'}
               </span>
             </td>
             <td>
               <span class="comic-badge ${row.lamp ? 'badge-sim' : 'badge-lamp-off'}">
-                ${row.lamp ? 'NYALA (ON)' : 'PADAM (OFF)'}
+                ${row.lamp ? 'NYALA' : 'MATI'}
               </span>
             </td>
             <td style="font-family: var(--font-body);">${escapeHtml(row.note)}</td>
@@ -2965,43 +3258,91 @@ void loop() {
         `).join('');
       }
 
+      function getStatusStyle() {
+        return (themeManager && themeManager.currentStatusStyle) || 'manga';
+      }
+
+      function renderPresenceMarkup(isPresent) {
+        const style = getStatusStyle();
+        if (style === 'manga') {
+          return isPresent
+            ? '<span class="sfx-bubble">DONN!!</span> TERISI'
+            : '<span class="sfx-bubble green">SHIIIN~</span> KOSONG';
+        }
+        if (style === 'signal') {
+          return isPresent
+            ? '<span class="signal-pill sig-alert">DETECT</span> TERISI'
+            : '<span class="signal-pill sig-safe">CLEAR</span> KOSONG';
+        }
+        return isPresent
+          ? '<span class="status-led led-alert" aria-hidden="true"></span> TERISI'
+          : '<span class="status-led led-safe" aria-hidden="true"></span> KOSONG';
+      }
+
+      function renderLampMarkup(isLampOn) {
+        const style = getStatusStyle();
+        if (style === 'manga') {
+          return isLampOn
+            ? '<span class="sfx-bubble">PIKAA!</span> NYALA'
+            : '<span class="sfx-bubble bubble-off">KACHI</span> MATI';
+        }
+        if (style === 'signal') {
+          return isLampOn
+            ? '<span class="signal-pill sig-on">AKTIF</span> NYALA'
+            : '<span class="signal-pill sig-off">IDLE</span> MATI';
+        }
+        return isLampOn
+          ? '<span class="status-led led-on" aria-hidden="true"></span> NYALA'
+          : '<span class="status-led led-off" aria-hidden="true"></span> MATI';
+      }
+
+      function syncThemeTextUI(statusStyle) {
+        if (statusStyle === 'manga') {
+          el.tabBtnMonitor.textContent = 'CHAPTER 1: MONITORING';
+          el.tabBtnGuide.textContent = 'CHAPTER 2: SCHEMATICS & CODE';
+        } else {
+          el.tabBtnMonitor.textContent = 'MONITORING';
+          el.tabBtnGuide.textContent = 'TEKNIS & KODE';
+        }
+      }
+
       function renderAllRooms() {
         if (state.rooms.length === 0) {
           el.roomsContainer.innerHTML = `
             <div class="manga-panel" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
-              <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.5rem;">BELUM ADA NODE TERHUBUNG!</h3>
-              <p style="font-weight: 700;">Gunakan form di atas untuk mendaftarkan ESP32 ke dalam sistem pengawasan.</p>
+              <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.5rem;">BELUM ADA RUANGAN TERDAFTAR</h3>
+              <p style="font-weight: 700;">Gunakan formulir di atas untuk menambahkan ruangan yang ingin dipantau.</p>
             </div>
           `;
           return;
         }
 
-        el.roomsContainer.innerHTML = state.rooms.map(room => `
+        el.roomsContainer.innerHTML = state.rooms.map(room => {
+          const conn = getConnMeta(room);
+          return `
           <div class="room-card" id="card-${room.id}">
             <div class="card-top">
               <div class="room-title-area">
-                <div class="room-name">${escapeHtml(room.name)}</div>
+                <div class="room-name" id="name-label-${room.id}">${escapeHtml(room.name)}</div>
                 <div class="room-meta">
-                  <span class="comic-badge ${room.source === 'SIM' ? 'badge-sim' : (room.online ? 'badge-online' : 'badge-offline')}" id="conn-${room.id}">
-                    ${room.source === 'SIM' ? 'SIMULATION' : (room.online ? `ONLINE (${room.rssi || 0} dBm)` : 'OFFLINE')}
-                  </span>
+                  <span class="${conn.cls}" id="conn-${room.id}" title="${escapeHtml(conn.title)}">${conn.text}</span>
                   <span class="mono" id="ip-label-${room.id}">${escapeHtml(room.ip)}</span>
                 </div>
               </div>
-              <div style="display: flex; gap: 0.35rem; align-items: center;">
-                <select data-action="source" data-id="${room.id}" style="padding: 0.2rem 0.4rem; font-size: 0.75rem;">
+              <div style="display: flex; gap: 0.35rem; align-items: center; flex-shrink: 0;">
+                <select data-action="source" data-id="${room.id}" title="Mode Koneksi" style="padding: 0.2rem 0.4rem; font-size: 0.75rem;">
                   <option value="LIVE" ${room.source === 'LIVE' ? 'selected' : ''}>LIVE</option>
-                  <option value="SIM" ${room.source === 'SIM' ? 'selected' : ''}>SIM</option>
+                  <option value="SIM" ${room.source === 'SIM' ? 'selected' : ''}>SIMULASI</option>
                 </select>
-                <button class="btn-comic btn-sm" data-action="edit-ip" data-id="${room.id}" title="Edit Data">EDIT</button>
-                <button class="btn-comic btn-danger btn-sm" data-action="delete" data-id="${room.id}" title="Hapus Node">&times;</button>
+                <button class="btn-comic btn-sm" data-action="edit-ip" data-id="${room.id}" title="Ubah Info Ruangan">EDIT</button>
+                <button class="btn-comic btn-danger btn-sm" data-action="delete" data-id="${room.id}" title="Hapus Ruangan">&times;</button>
               </div>
             </div>
 
             <!-- SIM CONTROL BAR -->
             <div id="simbar-${room.id}" class="sim-controls ${room.source === 'SIM' ? '' : 'hidden'}">
-              <span>RADAR SIMULATION:</span>
-              <div style="display: flex; gap: 0.35rem;">
+              <span>SIMULASI KEHADIRAN:</span>
+              <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
                 <button class="btn-comic btn-sm btn-primary" data-action="sim-high" data-id="${room.id}">+ ADA ORANG</button>
                 <button class="btn-comic btn-sm" data-action="sim-low" data-id="${room.id}">- KOSONG</button>
               </div>
@@ -3011,30 +3352,28 @@ void loop() {
             <div class="status-row">
               <div class="status-panel-box ${room.presence ? 'occupied' : ''}">
                 <div class="box-header">
-                  <span>RADAR LD2410C</span>
-                  <span class="mono" id="gpio-radar-${room.id}">GPIO 22</span>
+                  <span>STATUS RUANGAN</span>
                 </div>
                 <div>
                   <div class="sfx-text" id="occ-val-${room.id}">
-                    ${room.presence ? '<span class="sfx-bubble">DONN!!</span> TERISI' : '<span class="sfx-bubble green">SHIIIN~</span> KOSONG'}
+                    ${renderPresenceMarkup(room.presence)}
                   </div>
                   <div class="sfx-sub" id="occ-desc-${room.id}">
-                    ${room.presence ? 'Target detected in zone' : 'Zone clear of motion'}
+                    ${room.presence ? 'Terdeteksi ada orang' : 'Tidak ada orang'}
                   </div>
                 </div>
               </div>
 
               <div class="status-panel-box ${room.lamp ? 'lamp-active' : ''}">
                 <div class="box-header">
-                  <span>RELAY LAMPU</span>
-                  <span class="mono" id="gpio-relay-${room.id}">GPIO 23</span>
+                  <span>LAMPU RUANGAN</span>
                 </div>
                 <div>
                   <div class="sfx-text" id="lamp-val-${room.id}">
-                    ${room.lamp ? '<span class="sfx-bubble">PIKAA!</span> NYALA' : '<span class="sfx-bubble bubble-off">KACHI</span> MATI'}
+                    ${renderLampMarkup(room.lamp)}
                   </div>
                   <div class="sfx-sub" id="lamp-desc-${room.id}">
-                    ${room.lamp ? 'Relay Triggered: LOW' : 'Relay Idle: HIGH'}
+                    ${getLampDesc(room)}
                   </div>
                 </div>
               </div>
@@ -3043,21 +3382,25 @@ void loop() {
             <!-- MODE SWITCHER -->
             <div class="mode-comic-group">
               <button data-action="mode" data-mode="AUTO" data-id="${room.id}" id="btn-auto-${room.id}" class="${room.mode === 'AUTO' ? 'active' : ''}">OTOMATIS</button>
-              <button data-action="mode" data-mode="ON" data-id="${room.id}" id="btn-on-${room.id}" class="${room.mode === 'ON' || room.mode === 'MANUAL_ON' ? 'active' : ''}">PAKSA ON</button>
-              <button data-action="mode" data-mode="OFF" data-id="${room.id}" id="btn-off-${room.id}" class="${room.mode === 'OFF' || room.mode === 'MANUAL_OFF' ? 'active' : ''}">PAKSA OFF</button>
+              <button data-action="mode" data-mode="ON" data-id="${room.id}" id="btn-on-${room.id}" class="${room.mode === 'ON' || room.mode === 'MANUAL_ON' ? 'active' : ''}">NYALAKAN</button>
+              <button data-action="mode" data-mode="OFF" data-id="${room.id}" id="btn-off-${room.id}" class="${room.mode === 'OFF' || room.mode === 'MANUAL_OFF' ? 'active' : ''}">MATIKAN</button>
             </div>
 
             <div class="room-footer">
-              <span>DURASI AKTIF: <strong class="mono" id="dur-${room.id}">${formatDuration(Date.now() - (room.stateSince || Date.now()))}</strong></span>
-              <span>TRIGGER: <strong class="mono" id="det-${room.id}">${room.detections || 0}x</strong></span>
+              <span>DURASI: <strong class="mono" id="dur-${room.id}">${formatDuration(Date.now() - (room.stateSince || Date.now()))}</strong></span>
+              <span>TERDETEKSI: <strong class="mono" id="det-${room.id}">${room.detections || 0}x</strong></span>
             </div>
           </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       function updateRoomCardDOM(room) {
         const card = document.getElementById(`card-${room.id}`);
         if (!card) return;
+        const nameEl = document.getElementById(`name-label-${room.id}`);
+        const ipEl = document.getElementById(`ip-label-${room.id}`);
+        const srcSelect = card.querySelector(`select[data-action="source"][data-id="${room.id}"]`);
         const connEl = document.getElementById(`conn-${room.id}`);
         const simBar = document.getElementById(`simbar-${room.id}`);
         const occVal = document.getElementById(`occ-val-${room.id}`);
@@ -3070,28 +3413,30 @@ void loop() {
         const durEl = document.getElementById(`dur-${room.id}`);
         const detEl = document.getElementById(`det-${room.id}`);
 
+        if (nameEl) nameEl.textContent = room.name;
+        if (ipEl) ipEl.textContent = room.ip;
+        if (srcSelect && document.activeElement !== srcSelect) {
+          srcSelect.value = room.source;
+        }
+
+        const conn = getConnMeta(room);
+        connEl.className = conn.cls;
+        connEl.textContent = conn.text;
+        connEl.setAttribute('title', conn.title);
         if (room.source === 'SIM') {
-          connEl.className = 'comic-badge badge-sim';
-          connEl.textContent = 'SIMULATION';
           simBar.classList.remove('hidden');
         } else {
           simBar.classList.add('hidden');
-          connEl.className = `comic-badge ${room.online ? 'badge-online' : 'badge-offline'}`;
-          connEl.textContent = room.online ? `ONLINE (${room.rssi || 0} dBm)` : 'OFFLINE';
         }
 
-        occVal.innerHTML = room.presence
-          ? '<span class="sfx-bubble">DONN!!</span> TERISI'
-          : '<span class="sfx-bubble green">SHIIIN~</span> KOSONG';
-        occDesc.textContent = room.presence ? 'Target detected in zone' : 'Zone clear of motion';
+        occVal.innerHTML = renderPresenceMarkup(room.presence);
+        occDesc.textContent = room.presence ? 'Terdeteksi ada orang' : 'Tidak ada orang';
 
         const occBox = occVal.closest('.status-panel-box');
         if (occBox) occBox.classList.toggle('occupied', !!room.presence);
 
-        lampVal.innerHTML = room.lamp
-          ? '<span class="sfx-bubble">PIKAA!</span> NYALA'
-          : '<span class="sfx-bubble bubble-off">KACHI</span> MATI';
-        lampDesc.textContent = room.lamp ? 'Relay Triggered: LOW' : 'Relay Idle: HIGH';
+        lampVal.innerHTML = renderLampMarkup(room.lamp);
+        lampDesc.textContent = getLampDesc(room);
 
         const lampBox = lampVal.closest('.status-panel-box');
         if (lampBox) lampBox.classList.toggle('lamp-active', !!room.lamp);
@@ -3115,10 +3460,10 @@ void loop() {
               const prev = prevStates[room.id];
               if (prev) {
                 if (room.presence !== prev.presence) {
-                  addLog(room, `Radar Sensor: ${room.presence ? 'TERDETEKSI ADA ORANG (HIGH)' : 'RUANGAN KOSONG (LOW)'}`);
+                  addLog(room, room.presence ? 'Terdeteksi ada orang masuk ruangan' : 'Ruangan kembali kosong');
                 }
                 if (room.mode !== prev.mode) {
-                  addLog(room, `Mode sistem diubah ke: ${room.mode}`);
+                  addLog(room, `Mode lampu diubah ke: ${formatModeLabel(room.mode)}`);
                 }
               }
             }
@@ -3142,7 +3487,7 @@ void loop() {
           // Fallback standalone / local render
           if (!initialized) {
             renderAllRooms();
-            addLog(state.rooms[0], 'Sistem inisialisasi: Mode Standalone Aktif');
+            addLog(state.rooms[0], 'Dashboard siap digunakan');
             initialized = true;
           }
         }
@@ -3178,7 +3523,7 @@ void loop() {
           });
           if (res.ok) {
             const newRoom = await res.json();
-            addLog(newRoom, 'Node Ruangan Baru Didata');
+            addLog(newRoom, 'Ruangan baru ditambahkan');
           }
         } catch (err) {
           const localRoom = {
@@ -3195,7 +3540,7 @@ void loop() {
             detections: 0
           };
           state.rooms.push(localRoom);
-          addLog(localRoom, 'Node ditambahkan ke monitor lokal');
+          addLog(localRoom, 'Ruangan ditambahkan (mode lokal)');
           renderAllRooms();
         }
         el.inputRoomName.value = '';
@@ -3222,14 +3567,14 @@ void loop() {
           } catch (err) {
             state.rooms = state.rooms.filter(r => r.id !== id);
           }
-          addLog(room, 'Node sektor dihapus dari sistem');
+          addLog(room, 'Ruangan dihapus dari daftar');
           delete prevStates[id];
           renderAllRooms();
           await fetchAndUpdate();
         } else if (action === 'edit-ip') {
           const newName = prompt('Nama Ruangan:', room.name);
           if (newName === null) return;
-          const newIp = prompt('IP Address ESP32:', room.ip);
+          const newIp = prompt('Alamat IP Perangkat:', room.ip);
           if (newIp === null) return;
           try {
             await fetch('/rooms/edit', {
@@ -3256,7 +3601,7 @@ void loop() {
             if (mode === 'ON') room.lamp = true;
             if (mode === 'OFF') room.lamp = false;
             if (mode === 'AUTO') room.lamp = room.presence;
-            addLog(room, `Mode diubah ke ${mode}`);
+            addLog(room, `Mode lampu diubah ke: ${formatModeLabel(mode)}`);
             updateRoomCardDOM(room);
           }
           await fetchAndUpdate();
@@ -3271,7 +3616,7 @@ void loop() {
             room.presence = true;
             room.detections = (room.detections || 0) + 1;
             if (room.mode === 'AUTO') room.lamp = true;
-            addLog(room, 'Simulasi Sensor: ADA ORANG (HIGH)');
+            addLog(room, 'Simulasi: Ada orang di ruangan');
             updateRoomCardDOM(room);
           }
           await fetchAndUpdate();
@@ -3285,11 +3630,32 @@ void loop() {
           } catch (err) {
             room.presence = false;
             if (room.mode === 'AUTO') room.lamp = false;
-            addLog(room, 'Simulasi Sensor: KOSONG (LOW)');
+            addLog(room, 'Simulasi: Ruangan kosong');
             updateRoomCardDOM(room);
           }
           await fetchAndUpdate();
         }
+      });
+
+      el.roomsContainer.addEventListener('change', async (e) => {
+        const sel = e.target.closest('select[data-action="source"]');
+        if (!sel) return;
+        const id = sel.getAttribute('data-id');
+        const source = sel.value;
+        const room = state.rooms.find(r => r.id === id);
+        if (!room) return;
+        try {
+          await fetch('/rooms/edit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, source })
+          });
+        } catch (err) {
+          room.source = source;
+        }
+        addLog(room, `Mode koneksi diubah ke ${source === 'SIM' ? 'Simulasi' : 'Perangkat Asli'}`);
+        updateRoomCardDOM(room);
+        await fetchAndUpdate();
       });
 
       // Clear log
@@ -3309,7 +3675,12 @@ void loop() {
       });
 
       // Initialize Theme Manager & Data Poller
-      const themeManager = new ThemeManager();
+      const themeManager = new ThemeManager((statusStyle) => {
+        syncThemeTextUI(statusStyle);
+        if (initialized) {
+          renderAllRooms();
+        }
+      });
       window.sisnamThemeManager = themeManager;
 
       fetchAndUpdate();

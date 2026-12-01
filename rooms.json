@@ -1,41 +1,15 @@
 [
   {
-    "id": "room-1794881535820",
-    "name": "Sisnam Unit 01 (Prototype Node)",
-    "ip": "172.23.109.56",
-    "source": "SIM",
+    "id": "room-1796130210115",
+    "name": "Kamar Mandi Lantai 1",
+    "ip": "10.26.86.56",
+    "source": "LIVE",
     "presence": true,
-    "lamp": true,
-    "mode": "AUTO",
-    "rssi": -53,
-    "online": true,
-    "stateSince": 1794881621801.6602,
-    "detections": 12
-  },
-  {
-    "id": "room-102",
-    "name": "Restroom Lt. 1 (Executive Area)",
-    "ip": "192.168.1.102",
-    "source": "SIM",
-    "presence": false,
     "lamp": false,
-    "mode": "AUTO",
-    "rssi": -48,
-    "online": true,
-    "stateSince": 1794881721801.0,
-    "detections": 37
-  },
-  {
-    "id": "room-103",
-    "name": "Restroom Sektor Barat (Staff)",
-    "ip": "192.168.1.103",
-    "source": "SIM",
-    "presence": true,
-    "lamp": true,
-    "mode": "ON",
-    "rssi": -61,
-    "online": true,
-    "stateSince": 1794881821801.0,
-    "detections": 84
+    "mode": "OFF",
+    "rssi": -56,
+    "online": false,
+    "stateSince": 1796131652864.9885,
+    "detections": 4
   }
 ]
