@@ -68,7 +68,7 @@ flowchart LR
 Pastikan **Python 3** sudah terpasang di komputer Anda. Server jembatan hanya menggunakan *Python Standard Library* sehingga **tidak memerlukan instalasi library tambahan (`pip install`)**.
 
 ```bash
-git clone https://github.com/ernstamb25-commits/Sisnam.git
+git clone https://github.com/aVan1ty/Sisnam.git
 cd Sisnam
 ```
 
